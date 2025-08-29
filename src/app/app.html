@@ -1,10 +1,37 @@
 
-<input id="meu-input" [value]="inputText"[type]="inputType"[disabled]="isDisabled" />
+<input id="meu-input" 
+[value]="inputText"
+[type]="inputType"
+[disabled]="isDisabled" 
+(keyup)="handleInputKeyup($event)" 
+(input)="handleInputEvent($event)"/>
+<!--[colchetes]:para envia um valor-->
+<!--(parenteses):para receber um valor-->
+<br />
+
+<!--EVENT BINDING-->
+<button (click)="enableInput()">Habilitar</button>
+<button (click)="desableInput()">Desabilitar</button>
+<button (click)="setPasswordTypeInput()">Senha</button>
+<button (click)="setTextTypeInput()">Texto</button>
+
+<!--ATRIBUTE BINDING-->
+<button [attr.tittle]="buttonTitle">Teste</button>
+<button [attr.disabled]="buttonDisable ? true : null">Disabled</button>
+<button (click)="onButtonClick()">Mudar Props</button>
+
+
+
+<button style="width: 100px; background-color: aqua;">botão 0</button>
+<button [style.width]="widthButton1"[style.backgroundColor]="'blue'">botão 1</button>
+<button [style.width.px]="widthButton2"[style.backgroundColor]="'pink'">botão 2</button>
+<button [style]=" 'width: 140px; background-color: brown;'">botão 3</button>
+<button [style]="{width: '150px', backgroundColor: 'orange'}">botão 4</button>
+<button [style]="stylesObj">botão 5</button>
 
 <br />
 
-<button (click)="enableInput()">Habilitar</button>
-<button (click)="desableInput()">Desabilitar</button>
+<button (click)="updateStyleObj()">Atualizar obj</button>
+<button (click)="updateStyleObjCorrect()">Atualizar obj correto</button>
+<button (click)="updateWidth()">Atualizar width</button>
 
-<button (click)="setPasswordTypeInput()">Senha</button>
-<button (click)="setTextTypeInput()">Texto</button>

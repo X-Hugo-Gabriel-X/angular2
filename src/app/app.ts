@@ -26,4 +26,47 @@ export class App {
   setTextTypeInput(){
     this.inputType = 'text';
   }
+  
+  //função que captura oque foi digitado (valor do input) e mostra no console em real time.
+  handleInputKeyup(event: KeyboardEvent){
+    const currentText = (event.target as HTMLInputElement).value;
+    console.log(currentText)
+  }
+  handleInputEvent(event: Event){
+    const currentText = (event.target as HTMLInputElement).value
+    console.log(currentText);
+
+  }
+  buttonTitle = 'Título do botão';
+  buttonDisable = true;
+  
+  //função que habilita e desabilita um botão através de outro.
+  onButtonClick(){
+    this.buttonTitle = 'Título ALTERADOOOOOO';
+    this.buttonDisable = this. buttonDisable;
+  }
+
+
+  widthButton1 = '110px';
+  widthButton2 = 130;
+  stylesObj = {width: '160px', 
+    backgroundColor: 'grey'
+  }
+  updateStyleObj(){
+    console.log('updadeStyleOBJ');
+
+    this.stylesObj.width = '170px';
+    this.stylesObj.backgroundColor = 'lightblue';
+  }
+  updateStyleObjCorrect(){
+    console.log('updateStyleObjCorrect');
+
+    this.stylesObj = {
+      width: '170px',
+      backgroundColor: 'lightblue'
+    }
+  }
+  updateWidth(){
+    this.widthButton2 = 200;
+  }
 }
